@@ -20,16 +20,15 @@ iframe{position:absolute;left:0;top:calc(var(--ban) * -1);width:100%;height:calc
  background:linear-gradient(135deg,#5aa5b9,#1f566b);color:#e9f3f6;font:500 14px system-ui,sans-serif;transition:opacity .5s;z-index:2}
 #load img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px #0004;animation:b 1.2s ease-in-out infinite}
 @keyframes b{50%{transform:translateY(-8px)}}
-#load a{color:#e9f3f6;font-size:12px;opacity:0;transition:opacity .4s}
-#load.slow a{opacity:.9}
+#load .info{display:none;max-width:320px;text-align:center;font-size:12.5px;line-height:1.55;padding:0 18px}
+#load.gagal .info{display:block}
+#load .info button,#load .info a{display:inline-block;margin:10px 4px 0;padding:10px 14px;border-radius:12px;border:0;font:600 13px system-ui,sans-serif;background:#e9f3f6;color:#1f566b;text-decoration:none}
 </style></head><body>
-<div id="load"><img src="icon-192.png" alt="Koin"><span>Memuat Cashflow Harian...</span><a href="https://script.google.com/macros/s/AKfycbwOuOhwnhwjRs0lEdp8VOqPEAE4yJ5Zw4h6rFF8KFWuTXTvh2A2eUKGon2pP1oEN1Q-/exec">Lama? Buka langsung</a></div>
+<div id="load"><img src="icon-192.png" alt="Koin"><span>Memuat Cashflow Harian...</span><div class="info">Aplikasi belum memberi sinyal siap.<br>Biasanya karena <b>Index</b> di Apps Script belum diperbarui, atau deploy belum <b>New version</b>.<br><button onclick="document.getElementById('load').remove()">Lihat dalam bingkai</button><a href="https://script.google.com/macros/s/AKfycbwOuOhwnhwjRs0lEdp8VOqPEAE4yJ5Zw4h6rFF8KFWuTXTvh2A2eUKGon2pP1oEN1Q-/exec">Buka langsung</a></div></div>
 <div id="box"><iframe id="app" src="https://script.google.com/macros/s/AKfycbwOuOhwnhwjRs0lEdp8VOqPEAE4yJ5Zw4h6rFF8KFWuTXTvh2A2eUKGon2pP1oEN1Q-/exec" allow="clipboard-write" title="Cashflow Harian"></iframe></div>
 <script>
 const l=document.getElementById('load');let siap=false;
 addEventListener('message',e=>{if(e.data==='cashflow-ready'&&!siap){siap=true;l.style.opacity=0;setTimeout(()=>l.remove(),500)}});
-setTimeout(()=>l.classList.add('slow'),6000);
-// jika aplikasi tidak memberi sinyal siap dalam 14 detik, buka langsung (cadangan)
-setTimeout(()=>{if(!siap)location.replace("https://script.google.com/macros/s/AKfycbwOuOhwnhwjRs0lEdp8VOqPEAE4yJ5Zw4h6rFF8KFWuTXTvh2A2eUKGon2pP1oEN1Q-/exec")},14000);
+setTimeout(()=>{if(!siap)l.classList.add('gagal')},10000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
