@@ -3,26 +3,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cashflow Harian</title>
-<meta name="theme-color" content="#2c6f85">
+<meta name="theme-color" content="#a8497f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cashflow">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <style>
 :root{--ban:48px} /* tinggi pita Google yang disembunyikan; sesuaikan bila perlu */
-html,body{margin:0;height:100%;background:#2c6f85;overflow:hidden}
+html,body{margin:0;height:100%;background:#a8497f;overflow:hidden}
 #box{position:fixed;inset:0;overflow:hidden}
 iframe{position:absolute;left:0;top:calc(var(--ban) * -1);width:100%;height:calc(100% + var(--ban));border:0;background:#eef5f7}
 #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
- background:linear-gradient(135deg,#5aa5b9,#1f566b);color:#e9f3f6;font:500 14px system-ui,sans-serif;transition:opacity .5s;z-index:2}
+ background:linear-gradient(135deg,#e690c8,#92417a);color:#fff3f9;font:500 14px system-ui,sans-serif;transition:opacity .5s;z-index:2}
 #load img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px #0004;animation:b 1.2s ease-in-out infinite}
 @keyframes b{50%{transform:translateY(-8px)}}
 #load .info{display:none;max-width:320px;text-align:center;font-size:12.5px;line-height:1.55;padding:0 18px}
 #load.gagal .info{display:block}
-#load .info button,#load .info a{display:inline-block;margin:10px 4px 0;padding:10px 14px;border-radius:12px;border:0;font:600 13px system-ui,sans-serif;background:#e9f3f6;color:#1f566b;text-decoration:none}
+#load .info button,#load .info a{display:inline-block;margin:10px 4px 0;padding:10px 14px;border-radius:12px;border:0;font:600 13px system-ui,sans-serif;background:#fff3f9;color:#92417a;text-decoration:none}
 </style></head><body>
 <div id="load"><img src="icon-192.png" alt="Koin"><span>Memuat Cashflow Harian...</span><div class="info">Aplikasi belum memberi sinyal siap.<br>Biasanya karena <b>Index</b> di Apps Script belum diperbarui, atau deploy belum <b>New version</b>.<br><button onclick="document.getElementById('load').remove()">Lihat dalam bingkai</button><a href="https://script.google.com/macros/s/AKfycbwOuOhwnhwjRs0lEdp8VOqPEAE4yJ5Zw4h6rFF8KFWuTXTvh2A2eUKGon2pP1oEN1Q-/exec">Buka langsung</a></div></div>
 <div id="box"><iframe id="app" src="https://script.google.com/macros/s/AKfycbwOuOhwnhwjRs0lEdp8VOqPEAE4yJ5Zw4h6rFF8KFWuTXTvh2A2eUKGon2pP1oEN1Q-/exec" allow="clipboard-write" title="Cashflow Harian"></iframe></div>
